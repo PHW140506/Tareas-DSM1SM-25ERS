@@ -2,11 +2,28 @@ var { Sequelize } = require("sequelize");
 var materiaModelo = require("./models/materia");
 var tareaModelo = require("./models/tarea");
 
+/*
+// Conexion local
 const conexion = new Sequelize("tareasDSM", "root", "bps140506#", {
   host: "localhost",
   port: "3306",
   dialect: "mysql",
   logging: false,
+});
+*/
+
+// Conexion con TiDB Cloud
+const conexion = new Sequelize("tareasDSM", "Qj3BCjM4ckwvzLc.root", "nJZIXHB5gG74zL6S", {
+  host: "gateway01.us-west-2.prod.aws.tidbcloud.com",
+  port: "4000",
+  dialect: "mysql",
+  logging: false,
+  dialectOptions: {
+    ssl: {
+      minVersion: "TLSv1.2",
+      rejectUnauthorized: true,
+    },
+  },
 });
 
 const materia = materiaModelo(conexion);
