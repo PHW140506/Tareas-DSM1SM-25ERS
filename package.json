@@ -1,0 +1,19 @@
+{
+  "name": "tareas-dsm",
+  "version": "1.0.0",
+  "description": "Aplicacion de Tareas por Materia con Express, EJS, Sequelize y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server"
+  },
+  "keywords": [],
+  "author": "Osvaldo, Leonel, Humberto, Aaron",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6",
+    "sequelize": "^6.37.8"
+  }
+}

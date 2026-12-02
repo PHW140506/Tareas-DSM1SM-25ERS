@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../sections/menu'); %>
+    <main class="flex-shrink-0">
+        <div class="container">
+            <div class="card border-0 shadow-sm p-4">
+                <h1 class="h3 mb-2">Gestor de tareas</h1>
+                <p class="text-secondary mb-4">Organiza tus tareas escolares por materia. Te permite marcalas como completadas y administra tus entregas.</p>
+                <div class="d-flex gap-2">
+                    <a href="/listarTareas" class="btn btn-primary">Ver Mis Tareas</a>
+                    <a href="/insertarTarea" class="btn btn-outline-dark">Crear Tarea</a>
+                    <a href="/materias" class="btn btn-outline-secondary">Materias</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('../sections/footer'); %>
+</body>
+</html>

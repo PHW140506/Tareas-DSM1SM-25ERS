@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../sections/menu'); %>
+
+    <main class="flex-shrink-0">
+        <div class="container" style="max-width: 650px;">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h1 class="h4 mb-0">Nueva Tarea</h1>
+                </div>
+                <div class="card-body">
+                    <% if (materias.length === 0) { %>
+                        <p class="text-muted">Primero debes registrar al menos una materia para asignarle tareas.</p>
+                        <form action="/guardarMateria" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="origen" value="/insertarTarea">
+                            <input type="text" class="form-control" name="nombreMateria" placeholder="Nombre de la materia" required>
+                            <button type="submit" class="btn btn-primary">Crear Materia</button>
+                        </form>
+                    <% } else { %>
+                        <form action="/guardarTarea" method="post">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label mb-0" for="idMateria">Materia</label>
+                                    <a href="/materias" class="small text-decoration-none">+ Crear nueva materia</a>
+                                </div>
+                                <select class="form-select" name="idMateria" id="idMateria" required>
+                                    <% materias.forEach((mat) => { %>
+                                        <option value="<%= mat.idMateria %>" <%= String(mat.idMateria) === String(idMateriaSeleccionada) ? 'selected' : '' %>>
+                                            <%= mat.nombreMateria %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="nombreTarea">Título de la tarea</label>
+                                <input type="text" class="form-control" name="nombreTarea" id="nombreTarea" placeholder="Ej. Practica de listas enlazadas" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="descripcion">Descripción (opcional)</label>
+                                <textarea class="form-control" name="descripcion" id="descripcion" rows="3" placeholder="Detalles o notas de la entrega"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fechaLimite">Fecha límite (opcional)</label>
+                                <input type="date" class="form-control" name="fechaLimite" id="fechaLimite">
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 pt-2">
+                                <a class="btn btn-secondary" href="/listarTareas">Cancelar</a>
+                                <button class="btn btn-primary" type="submit">Guardar Tarea</button>
+                            </div>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../sections/footer'); %>
+</body>
+</html>

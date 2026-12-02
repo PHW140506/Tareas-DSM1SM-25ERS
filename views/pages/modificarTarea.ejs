@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../sections/menu'); %>
+
+    <main class="flex-shrink-0">
+        <div class="container" style="max-width: 650px;">
+            <form action="/modificarTarea" method="post">
+                <% tarea.forEach((item) => { %>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h1 class="h4 mb-0">Modificar Tarea</h1>
+                        </div>
+                        <div class="card-body">
+                            <input type="hidden" name="idTarea" value="<%= item.idTarea %>">
+
+                            <div class="mb-3">
+                                <label class="form-label" for="idMateria">Materia</label>
+                                <select class="form-select" name="idMateria" id="idMateria" required>
+                                    <% materias.forEach((mat) => { %>
+                                        <option value="<%= mat.idMateria %>" <%= mat.idMateria === item.idMateria ? 'selected' : '' %>>
+                                            <%= mat.nombreMateria %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="nombreTarea">Título de la tarea</label>
+                                <input type="text" class="form-control" name="nombreTarea" id="nombreTarea" value="<%= item.nombreTarea %>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="descripcion">Descripción</label>
+                                <textarea class="form-control" name="descripcion" id="descripcion" rows="3"><%= item.descripcion || '' %></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fechaLimite">Fecha límite</label>
+                                <input type="date" class="form-control" name="fechaLimite" id="fechaLimite" value="<%= item.fechaLimite || '' %>">
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                            <a class="btn btn-secondary" href="/listarTareas">Cancelar</a>
+                            <button class="btn btn-primary" type="submit">Guardar Cambios</button>
+                        </div>
+                    </div>
+                <% }); %>
+            </form>
+        </div>
+    </main>
+
+    <%- include('../sections/footer'); %>
+</body>
+</html>

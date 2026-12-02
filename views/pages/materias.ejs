@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../sections/menu'); %>
+    <main class="flex-shrink-0">
+        <div class="container" style="max-width: 750px;">
+            <h1 class="h3 mb-4">Materias</h1>
+
+            <!-- Formulario simple para crear materia -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <form action="/guardarMateria" method="post" class="row g-2 align-items-center">
+                        <input type="hidden" name="origen" value="/materias">
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" name="nombreMateria" placeholder="Nombre de la nueva materia (ej. Cálculo Integral)" required>
+                        </div>
+                        <div class="col-sm-4 d-grid">
+                            <button type="submit" class="btn btn-primary">Guardar Materia</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Listado de materias -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">ID</th>
+                                <th>Nombre de la Materia</th>
+                                <th class="text-end pe-3">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (materias.length === 0) { %>
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-3">No hay materias registradas.</td>
+                                </tr>
+                            <% } %>
+                            <% materias.forEach((mat) => { %>
+                                <tr class="align-middle">
+                                    <td class="ps-3"><%= mat.idMateria %></td>
+                                    <td><%= mat.nombreMateria %></td>
+                                    <td class="text-end pe-3">
+                                        <a href="/listarTareas?idMateria=<%= mat.idMateria %>" class="btn btn-outline-primary btn-sm">Ver tareas</a>
+                                        <a href="/eliminarMateria/<%= mat.idMateria %>" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Eliminar esta materia y sus tareas?')">Eliminar</a>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('../sections/footer'); %>
+</body>
+</html>

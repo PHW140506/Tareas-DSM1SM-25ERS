@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../sections/menu'); %>
+
+    <main class="flex-shrink-0">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                <h1 class="h3 mb-0">Mis Tareas</h1>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary" href="/materias">Nueva Materia</a>
+                    <a class="btn btn-primary" href="/insertarTarea">Nueva Tarea</a>
+                </div>
+            </div>
+
+            <!-- Barra simple de filtro y creación rápida de materia -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-6">
+                            <form action="/listarTareas" method="get" class="d-flex gap-2">
+                                <select name="idMateria" class="form-select" onchange="this.form.submit()">
+                                    <option value="">Todas las materias</option>
+                                    <% materias.forEach((mat) => { %>
+                                        <option value="<%= mat.idMateria %>" <%= String(mat.idMateria) === String(idMateria) ? 'selected' : '' %>>
+                                            <%= mat.nombreMateria %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+                                <% if (idMateria) { %>
+                                    <a href="/listarTareas" class="btn btn-outline-secondary">Limpiar</a>
+                                <% } %>
+                            </form>
+                        </div>
+
+                        <div class="col-md-6">
+                            <form action="/guardarMateria" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="origen" value="/listarTareas">
+                                <input type="text" class="form-control" name="nombreMateria" placeholder="Crea una nueva materia" required>
+                                <button type="submit" class="btn btn-dark text-nowrap">Crear Materia</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%
+                const pendientes = tareas.filter(t => !t.completada);
+                const completadas = tareas.filter(t => t.completada);
+            %>
+
+            <!-- TAREAS PENDIENTES -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0"> Tareas pendientes (<%= pendientes.length %>)</h2>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Tarea</th>
+                                    <th>Materia</th>
+                                    <th>Fecha Límite</th>
+                                    <th class="text-end pe-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (pendientes.length === 0) { %>
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">No hay tareas pendientes.</td>
+                                    </tr>
+                                <% } %>
+                                <% pendientes.forEach((item) => { %>
+                                    <tr class="align-middle">
+                                        <td class="ps-3">
+                                            <div class="fw-semibold"><%= item.nombreTarea %></div>
+                                            <% if (item.descripcion) { %>
+                                                <small class="text-muted"><%= item.descripcion %></small>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <span class="badge text-bg-light border">
+                                                <%= item.materium ? item.materium.nombreMateria : 'Sin materia' %>
+                                            </span>
+                                        </td>
+                                        <td><%= item.fechaLimite || 'Sin fecha' %></td>
+                                        <td class="text-end pe-3 text-nowrap">
+                                            <a href="/completarTarea/<%= item.idTarea %>/1" class="btn btn-success btn-sm">Completar</a>
+                                            <a href="/buscarTarea/<%= item.idTarea %>" class="btn btn-warning btn-sm">Editar</a>
+                                            <a href="/eliminarTarea/<%= item.idTarea %>" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar esta tarea?')">Eliminar</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAREAS COMPLETADAS -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 text-secondary">Tareas completadas (<%= completadas.length %>)</h2>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Tarea</th>
+                                    <th>Materia</th>
+                                    <th class="text-end pe-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (completadas.length === 0) { %>
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-3">Aún no hay tareas completadas.</td>
+                                    </tr>
+                                <% } %>
+                                <% completadas.forEach((item) => { %>
+                                    <tr class="align-middle text-muted">
+                                        <td class="ps-3 text-decoration-line-through"><%= item.nombreTarea %></td>
+                                        <td><%= item.materium ? item.materium.nombreMateria : 'Sin materia' %></td>
+                                        <td class="text-end pe-3 text-nowrap">
+                                            <a href="/completarTarea/<%= item.idTarea %>/0" class="btn btn-outline-secondary btn-sm">Reabrir</a>
+                                            <a href="/eliminarTarea/<%= item.idTarea %>" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Eliminar tarea?')">Eliminar</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../sections/footer'); %>
+</body>
+</html>
