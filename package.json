@@ -4,7 +4,7 @@
   "description": "Aplicacion de Tareas por Materia con Express, EJS, Sequelize y MySQL",
   "main": "server.js",
   "scripts": {
-    "start": "node server"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "Osvaldo, Leonel, Humberto, Aaron",
